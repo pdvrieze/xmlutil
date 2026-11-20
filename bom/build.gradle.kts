@@ -31,7 +31,6 @@ plugins {
     signing
 }
 
-private val coordinatesDir = isolated.rootProject.projectDirectory.dir("build/coordinates").asFile
 
 val coordinates = configurations.create("coordinates") {
     isCanBeConsumed = false

@@ -161,10 +161,11 @@ private fun Project.recordPublicationCoordinates() {
 
     configure<PublishingExtension> {
         @Suppress("UnstableApiUsage")
-        val coordinateFolder = isolated.projectDirectory.dir("${isolated.buildTreePath}/coordinates")
+        val coordinateFolder = layout.buildDirectory.dir("coordinates")
+        logger.warn("Coordinate folder is: $coordinateFolder")
 
         val exportCoordinatesTask = tasks.register<WriteCoordinatesTask>("exportArtifactCoordinates") {
-            outputFile = coordinateFolder.file("${projectName}.txt").asFile
+            outputFile= coordinateFolder.map { it.file("${projectName}.txt") }
 
         }
 
