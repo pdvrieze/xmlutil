@@ -2,6 +2,10 @@
 
 Fixes:
 - Fix handling of single CR/NEL characters just starting a buffer boundary (#394)
+- Fix creating SimpleDomImplementation based documents where the document type is null.
+# 1.0.2.1
+Fixes:
+- Fixed the Bill Of Materials. No code changes.
 
 # 1.0.2
 *(Aug 8, 2026)<br />*

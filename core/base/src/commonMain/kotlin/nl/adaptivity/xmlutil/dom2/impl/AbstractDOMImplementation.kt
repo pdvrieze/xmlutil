@@ -40,7 +40,7 @@ public abstract class AbstractDOMImplementation : DOMImplementation {
     ): DocumentType
 
     public override fun createDocument(namespace: String?, qualifiedName: String?, documentType: PlatformDocumentType?): AbstractDocument<*,*> {
-        if (documentType !is DocumentType) throw DOMException.wrongDocumentErr("Incorrect document type implementation")
+        if (documentType !is DocumentType?) throw DOMException.wrongDocumentErr("Incorrect document type implementation")
 
         return createDocument(namespace, qualifiedName, documentType)
     }
