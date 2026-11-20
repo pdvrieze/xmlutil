@@ -31,6 +31,7 @@ import nl.adaptivity.xmlutil.dom.NodeConsts
 import nl.adaptivity.xmlutil.dom.PlatformNode
 import nl.adaptivity.xmlutil.dom2.*
 import nl.adaptivity.xmlutil.util.impl.createDocument
+import nl.adaptivity.xmlutil.util.impl.createWrappedNode
 import nl.adaptivity.xmlutil.util.myLookupNamespaceURI
 import nl.adaptivity.xmlutil.util.myLookupPrefix
 import nl.adaptivity.xmlutil.dom2.Document as Document2
@@ -77,7 +78,7 @@ public class DomWriter private constructor(
         isAppend: Boolean = false,
         xmlDeclMode: XmlDeclMode = XmlDeclMode.IfRequired,
         xmlVersion: XmlVersion = XmlVersion.XML10,
-    ) : this(current as? Node2 ?: createDocument(QName("x")).adoptNode(current), isAppend, xmlDeclMode, xmlVersion, false)
+    ) : this(current as? Node2 ?: createWrappedNode(current), isAppend, xmlDeclMode, xmlVersion, false)
 
     /**
      * The sequence of events to use for indentation

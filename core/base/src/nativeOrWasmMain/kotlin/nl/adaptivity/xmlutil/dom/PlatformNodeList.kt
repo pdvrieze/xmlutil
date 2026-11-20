@@ -44,6 +44,10 @@ public val PlatformNodeList.size: Int get() = getLength()
 public actual val PlatformNodeList.length: Int get() = getLength()
 
 @ExperimentalXmlUtilApi
+public actual operator fun PlatformNodeList.get(index: Int): PlatformNode? =
+    item(index)
+
+@ExperimentalXmlUtilApi
 public actual operator fun PlatformNodeList.iterator(): Iterator<PlatformNode> =
     NodeListIterator(this)
 

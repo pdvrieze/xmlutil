@@ -20,6 +20,7 @@
 
 package nl.adaptivity.xmlutil.dom
 
+import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.dom2.NodeList
 import org.w3c.dom.NodeList as DomNodeList
 
@@ -31,6 +32,10 @@ public actual external interface PlatformNodeList {
 
 public actual val PlatformNodeList.length: Int
     get() = unsafeCast<DomNodeList>().length
+
+@ExperimentalXmlUtilApi
+public actual operator fun PlatformNodeList.get(index: Int): PlatformNode? =
+    item(index)
 
 private class NodeListIterator(private val list: PlatformNodeList) : Iterator<PlatformNode> {
     private var index = 0

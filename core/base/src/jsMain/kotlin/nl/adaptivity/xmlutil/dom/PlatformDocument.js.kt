@@ -20,6 +20,7 @@
 
 package nl.adaptivity.xmlutil.dom
 
+import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.core.impl.wrappingDom.wrap
 import nl.adaptivity.xmlutil.dom2.Document
 import nl.adaptivity.xmlutil.dom2.Node as Node2
@@ -64,5 +65,34 @@ public actual external interface PlatformDocument : PlatformNode {
 
 public actual val PlatformDocument.childNodes: PlatformNodeList
     get() = unsafeCast<DomDocument>().childNodes.asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createElement(localName: String): PlatformElement =
+    unsafeCast<DomDocument>().createElement(localName).asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createDocumentFragment(): PlatformDocumentFragment =
+    unsafeCast<DomDocument>().createDocumentFragment().asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createTextNode(data: String): PlatformText =
+    unsafeCast<DomDocument>().createTextNode(data).asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createComment(data: String): PlatformComment =
+    unsafeCast<DomDocument>().createComment(data).asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createCDATASection(data: String): PlatformCDATASection =
+    unsafeCast<DomDocument>().createCDATASection(data).asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createProcessingInstruction(target: String, data: String): PlatformProcessingInstruction =
+    unsafeCast<DomDocument>().createProcessingInstruction(target, data).asDynamic()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createAttribute(localName: String): PlatformAttr =
+    unsafeCast<DomDocument>().createAttribute(localName).asDynamic()
+
 
 public actual fun Document.adoptNode(node: PlatformNode): Node2? = adoptNode(node.wrap())

@@ -2,7 +2,11 @@
 
 Fixes:
 - Fix handling of single CR/NEL characters just starting a buffer boundary (#394)
+- Fix DOMWriter writing to platform nodes that are not implementing the library's
+  own interfaces.
 - Fix creating SimpleDomImplementation based documents where the document type is null.
+  
+
 # 1.0.2.1
 Fixes:
 - Fixed the Bill Of Materials. No code changes.

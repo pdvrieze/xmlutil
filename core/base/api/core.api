@@ -946,6 +946,16 @@ public final class nl/adaptivity/xmlutil/dom/DOMException$Error : java/lang/Enum
 
 public final class nl/adaptivity/xmlutil/dom/Document_jvmKt {
 	public static final fun adoptNode (Lnl/adaptivity/xmlutil/dom2/Document;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/Node;
+	public static final fun createAttribute (Lorg/w3c/dom/Document;Ljava/lang/String;)Lorg/w3c/dom/Attr;
+	public static final fun createCDATASection (Lorg/w3c/dom/Document;Ljava/lang/String;)Lorg/w3c/dom/CDATASection;
+	public static final fun createComment (Lorg/w3c/dom/Document;Ljava/lang/String;)Lorg/w3c/dom/Comment;
+	public static final fun createDocument (Lorg/w3c/dom/DOMImplementation;Ljava/lang/String;Ljava/lang/String;Lorg/w3c/dom/DocumentType;)Lorg/w3c/dom/Document;
+	public static final fun createDocumentFragment (Lorg/w3c/dom/Document;)Lorg/w3c/dom/DocumentFragment;
+	public static final fun createDocumentType (Lorg/w3c/dom/DOMImplementation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/DocumentType;
+	public static final fun createElement (Lorg/w3c/dom/Document;Ljava/lang/String;)Lorg/w3c/dom/Element;
+	public static final fun createProcessingInstruction (Lorg/w3c/dom/Document;Ljava/lang/String;Ljava/lang/String;)Lorg/w3c/dom/ProcessingInstruction;
+	public static final fun createTextNode (Lorg/w3c/dom/Document;Ljava/lang/String;)Lorg/w3c/dom/Text;
+	public static final fun get (Lorg/w3c/dom/NodeList;I)Lorg/w3c/dom/Node;
 	public static final fun getAttributes (Lorg/w3c/dom/Element;)Lorg/w3c/dom/NamedNodeMap;
 	public static final fun getChildNodes (Lorg/w3c/dom/Document;)Lorg/w3c/dom/NodeList;
 	public static final fun getChildNodes (Lorg/w3c/dom/DocumentFragment;)Lorg/w3c/dom/NodeList;
@@ -1727,6 +1737,9 @@ public abstract class nl/adaptivity/xmlutil/dom2/impl/AbstractDocument : nl/adap
 	public abstract fun adoptNode (Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
 	public synthetic fun adoptNode (Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
 	protected final fun adoptNodeImpl (Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
+	public synthetic fun appendChild (Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/Node;
+	public fun appendChild (Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
+	public synthetic fun appendChild (Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
 	public synthetic fun cloneNode (Z)Lnl/adaptivity/xmlutil/dom2/Document;
 	public synthetic fun cloneNode (Z)Lnl/adaptivity/xmlutil/dom2/Node;
 	public abstract fun cloneNode (Z)Lnl/adaptivity/xmlutil/dom2/impl/AbstractDocument;
@@ -1813,9 +1826,15 @@ public abstract class nl/adaptivity/xmlutil/dom2/impl/AbstractDocument : nl/adap
 	public synthetic fun importNode (Lorg/w3c/dom/Node;Z)Lnl/adaptivity/xmlutil/dom2/Node;
 	public fun importNode (Lorg/w3c/dom/Node;Z)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
 	public synthetic fun importNode (Lorg/w3c/dom/Node;Z)Lorg/w3c/dom/Node;
+	public synthetic fun insertBefore (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/Node;
+	public fun insertBefore (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
+	public synthetic fun insertBefore (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
 	public fun isEqualNode (Lorg/w3c/dom/Node;)Z
 	public final fun lookupNamespaceURI (Ljava/lang/String;)Ljava/lang/String;
 	public final fun lookupPrefix (Ljava/lang/String;)Ljava/lang/String;
+	public synthetic fun replaceChild (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/Node;
+	public fun replaceChild (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
+	public synthetic fun replaceChild (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lorg/w3c/dom/Node;
 	public fun setDocumentURI (Ljava/lang/String;)V
 	public final fun setNodeValue (Ljava/lang/String;)V
 	public fun setOwnerDocument (Lnl/adaptivity/xmlutil/dom2/impl/AbstractDocument;)Ljava/lang/Void;
@@ -1982,9 +2001,6 @@ public abstract class nl/adaptivity/xmlutil/dom2/impl/AbstractLeafNode : nl/adap
 	public synthetic fun getLastChild ()Lnl/adaptivity/xmlutil/dom2/Node;
 	public synthetic fun getLastChild ()Lnl/adaptivity/xmlutil/dom2/impl/IAbstractNode;
 	public synthetic fun getLastChild ()Lorg/w3c/dom/Node;
-	public synthetic fun getOwnerDocument ()Lnl/adaptivity/xmlutil/dom2/Document;
-	public fun getOwnerDocument ()Lnl/adaptivity/xmlutil/dom2/impl/AbstractDocument;
-	public synthetic fun getOwnerDocument ()Lorg/w3c/dom/Document;
 	public final fun hasAttributes ()Z
 	public final fun insertBefore (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Ljava/lang/Void;
 	public synthetic fun insertBefore (Lorg/w3c/dom/Node;Lorg/w3c/dom/Node;)Lnl/adaptivity/xmlutil/dom2/Node;

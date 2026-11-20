@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2025.
+ * Copyright (c) 2024-2026.
  *
  * This file is part of xmlutil.
  *
@@ -22,7 +22,9 @@ package nl.adaptivity.xmlutil.util.impl
 
 import nl.adaptivity.xmlutil.QName
 import nl.adaptivity.xmlutil.XmlUtilInternal
+import nl.adaptivity.xmlutil.dom.PlatformNode
 import nl.adaptivity.xmlutil.dom2.Document
+import nl.adaptivity.xmlutil.dom2.Node
 import nl.adaptivity.xmlutil.toCName
 import nl.adaptivity.xmlutil.xmlStreaming
 
@@ -31,3 +33,6 @@ import nl.adaptivity.xmlutil.xmlStreaming
 public fun createDocument(rootElementName: QName? = null): Document =
     xmlStreaming.genericDomImplementation
         .createDocument(rootElementName?.getNamespaceURI(), rootElementName?.toCName(), null)
+
+@XmlUtilInternal
+public expect fun createWrappedNode(baseNode: PlatformNode): Node

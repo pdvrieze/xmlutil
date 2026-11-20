@@ -24,6 +24,7 @@ package nl.adaptivity.xmlutil.dom
 
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 import nl.adaptivity.xmlutil.core.impl.wrappingDom.wrap
+import nl.adaptivity.xmlutil.dom.length
 import nl.adaptivity.xmlutil.dom2.Document
 import nl.adaptivity.xmlutil.dom2.Node
 import org.w3c.dom.Entity as DomEntity
@@ -37,6 +38,36 @@ public actual typealias PlatformDocument = org.w3c.dom.Document
 public actual fun Document.adoptNode(node: PlatformNode): Node? = adoptNode(node.wrap())
 public actual val PlatformDocument.childNodes: PlatformNodeList
     get() = childNodes
+
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createElement(localName: String): PlatformElement =
+    createElement(localName)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createDocumentFragment(): PlatformDocumentFragment =
+    createDocumentFragment()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createTextNode(data: String): PlatformText =
+    createTextNode(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createComment(data: String): PlatformComment =
+    createComment(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createCDATASection(data: String): PlatformCDATASection =
+    createCDATASection(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createProcessingInstruction(target: String, data: String): PlatformProcessingInstruction =
+    createProcessingInstruction(target, data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createAttribute(localName: String): PlatformAttr =
+    createAttribute(localName)
+
 
 public actual typealias PlatformNode = org.w3c.dom.Node
 public actual val PlatformNode.ownerDocument: PlatformDocument? get() = this.ownerDocument
@@ -91,6 +122,12 @@ public actual fun PlatformProcessingInstruction.getNodeName(): String = target
 public actual fun PlatformProcessingInstruction.getData(): String = data
 
 public actual typealias PlatformDOMImplementation = org.w3c.dom.DOMImplementation
+public actual fun PlatformDOMImplementation.createDocumentType(qualifiedName: String, publicId: String, systemId: String): PlatformDocumentType =
+    createDocumentType(qualifiedName, publicId, systemId)
+
+public actual fun PlatformDOMImplementation.createDocument(namespace: String?, qualifiedName: String?, documentType: PlatformDocumentType?): PlatformDocument =
+    createDocument(namespace, qualifiedName, documentType)
+
 
 public actual typealias PlatformDocumentType = org.w3c.dom.DocumentType
 public actual fun PlatformDocumentType.getOwnerDocument(): PlatformDocument? = ownerDocument
@@ -121,6 +158,10 @@ private class IteratorImpl<N: PlatformNode>(private val map: PlatformNamedNodeMa
 
 public actual typealias PlatformNodeList = DomNodeList
 public actual val PlatformNodeList.length: Int get() = length
+
+@ExperimentalXmlUtilApi
+public actual operator fun PlatformNodeList.get(index: Int): PlatformNode? =
+    item(index)
 
 
 private class NodeListIterator(private val list: PlatformNodeList) : Iterator<PlatformNode> {

@@ -29,3 +29,8 @@ public actual external interface PlatformDOMImplementation {
     public fun createDocument(namespace: String?, qualifiedName: String?, documentType: PlatformDocumentType?): PlatformDocument
 }
 
+public actual fun PlatformDOMImplementation.createDocumentType(qualifiedName: String, publicId: String, systemId: String): PlatformDocumentType =
+    createDocumentType(qualifiedName, publicId, systemId)
+
+public actual fun PlatformDOMImplementation.createDocument(namespace: String?, qualifiedName: String?, documentType: PlatformDocumentType?): PlatformDocument =
+    createDocument(namespace, qualifiedName, documentType)

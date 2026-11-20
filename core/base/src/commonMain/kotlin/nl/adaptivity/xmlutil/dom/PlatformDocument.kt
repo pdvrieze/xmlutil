@@ -22,13 +22,29 @@
 package nl.adaptivity.xmlutil.dom
 
 import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
+import nl.adaptivity.xmlutil.dom2.Attr
+import nl.adaptivity.xmlutil.dom2.CDATASection
+import nl.adaptivity.xmlutil.dom2.Comment
 import nl.adaptivity.xmlutil.dom2.Document
+import nl.adaptivity.xmlutil.dom2.DocumentFragment
+import nl.adaptivity.xmlutil.dom2.Element
 import nl.adaptivity.xmlutil.dom2.Node
+import nl.adaptivity.xmlutil.dom2.ProcessingInstruction
+import nl.adaptivity.xmlutil.dom2.Text
 
 public expect interface PlatformDocument : PlatformNode
 
 @ExperimentalXmlUtilApi
 public expect val PlatformDocument.childNodes: PlatformNodeList
+
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createElement(localName: String): PlatformElement
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createDocumentFragment(): PlatformDocumentFragment
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createTextNode(data: String): PlatformText
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createComment(data: String): PlatformComment
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createCDATASection(data: String): PlatformCDATASection
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createProcessingInstruction(target: String, data: String): PlatformProcessingInstruction
+@ExperimentalXmlUtilApi public expect fun PlatformDocument.createAttribute(localName: String): PlatformAttr
+
 
 @Suppress("EXTENSION_SHADOWED_BY_MEMBER")
 @Deprecated("Use member instead", level = DeprecationLevel.HIDDEN)

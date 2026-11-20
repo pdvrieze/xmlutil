@@ -50,3 +50,8 @@ public actual interface PlatformDOMImplementation {
 public fun PlatformDOMImplementation.createDocument(namespace: String?, qualifiedName: String): PlatformDocument =
     createDocument(namespace, qualifiedName, null)
 
+public actual fun PlatformDOMImplementation.createDocumentType(qualifiedName: String, publicId: String, systemId: String): PlatformDocumentType =
+    createDocumentType(qualifiedName, publicId, systemId)
+
+public actual fun PlatformDOMImplementation.createDocument(namespace: String?, qualifiedName: String?, documentType: PlatformDocumentType?): PlatformDocument =
+    createDocument(namespace, qualifiedName, documentType)

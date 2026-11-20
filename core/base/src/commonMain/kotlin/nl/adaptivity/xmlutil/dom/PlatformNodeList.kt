@@ -25,6 +25,8 @@ import nl.adaptivity.xmlutil.ExperimentalXmlUtilApi
 public expect interface PlatformNodeList
 @ExperimentalXmlUtilApi
 public expect val PlatformNodeList.length: Int
+@ExperimentalXmlUtilApi
+public expect operator fun PlatformNodeList.get(index: Int): PlatformNode?
 
 @ExperimentalXmlUtilApi
 public expect operator fun PlatformNodeList.iterator(): Iterator<PlatformNode>

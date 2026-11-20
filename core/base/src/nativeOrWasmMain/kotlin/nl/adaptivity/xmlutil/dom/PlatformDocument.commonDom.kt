@@ -80,4 +80,33 @@ public val PlatformDocument.characterSet: String? get() = getInputEncoding()
 public actual val PlatformDocument.childNodes: PlatformNodeList
     get() = getChildNodes()
 
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createElement(localName: String): PlatformElement =
+    createElement(localName)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createDocumentFragment(): PlatformDocumentFragment =
+    createDocumentFragment()
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createTextNode(data: String): PlatformText =
+    createTextNode(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createComment(data: String): PlatformComment =
+    createComment(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createCDATASection(data: String): PlatformCDATASection =
+    createCDATASection(data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createProcessingInstruction(target: String, data: String): PlatformProcessingInstruction =
+    createProcessingInstruction(target, data)
+
+@ExperimentalXmlUtilApi
+public actual fun PlatformDocument.createAttribute(localName: String): PlatformAttr =
+    createAttribute(localName)
+
+
 public actual fun Document.adoptNode(node: PlatformNode): Node? = adoptNode(node)
