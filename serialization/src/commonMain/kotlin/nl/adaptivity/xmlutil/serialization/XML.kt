@@ -48,7 +48,6 @@ private val defaultXmlModule = getPlatformDefaultModule() + SerializersModule {
     contextual(QName::class, QNameSerializer)
 }
 
-@Suppress("MemberVisibilityCanBePrivate", "FunctionName")
 /**
  * Class that provides access to XML parsing and serialization for the Kotlin Serialization system. In most cases the
  * companion functions would be used. Creating an object explicitly however allows for the serialization to be configured.
@@ -77,7 +76,8 @@ private val defaultXmlModule = getPlatformDefaultModule() + SerializersModule {
  * @property serializersModule The serialization context used to resolve serializers etc.
  * @property config The configuration of the various options that may apply.
  */
-@OptIn(ExperimentalSerializationApi::class, ExperimentalXmlUtilApi::class)
+@Suppress("MemberVisibilityCanBePrivate", "FunctionName")
+@OptIn(ExperimentalSerializationApi::class)
 public class XML(
     public val config: XmlConfig,
     serializersModule: SerializersModule = EmptySerializersModule()
@@ -174,7 +174,13 @@ public class XML(
     public fun <T> encodeToString(serializer: SerializationStrategy<T>, value: T, rootName: QName): String {
         val stringWriter = StringWriter()
         val xw = when {
-            config.defaultToGenericParser -> xmlStreaming.newGenericWriter(stringWriter, config.repairNamespaces, config.xmlDeclMode, config.xmlVersion)
+            config.defaultToGenericParser -> xmlStreaming.newGenericWriter(
+                stringWriter,
+                config.repairNamespaces,
+                config.xmlDeclMode,
+                config.xmlVersion
+            )
+
             else -> xmlStreaming.newWriter(stringWriter, config.repairNamespaces, config.xmlDeclMode, config.xmlVersion)
         }
 
@@ -403,7 +409,7 @@ public class XML(
                 // Only check if we haven't seen a dynamic name yet.
                 if (!hasSeenDynamicQname &&
                     ((childDescriptor.typeDescriptor.typeAnnHasDynamicNames) ||
-                    (childDescriptor.overriddenSerializer.let { it is XmlSerializationStrategy<*> }))
+                            (childDescriptor.overriddenSerializer.let { it is XmlSerializationStrategy<*> }))
                 ) {
                     hasSeenDynamicQname = true
                     return
@@ -621,7 +627,10 @@ public class XML(
     ): Sequence<T> {
         reader.skipPreamble()
         if (reader.eventType != EventType.START_ELEMENT) {
-            throw XmlException("Unexpected event when looking for wrapper element: ${reader.eventType}", reader.extLocationInfo)
+            throw XmlException(
+                "Unexpected event when looking for wrapper element: ${reader.eventType}",
+                reader.extLocationInfo
+            )
         }
 
         val wrapperName = reader.name
@@ -687,7 +696,8 @@ public class XML(
             for (attrIdx in 0 until reader.attributeCount) {
                 when (reader.getAttributeNamespace(attrIdx)) {
                     XMLConstants.XML_NS_URI,
-                    XMLConstants.XSI_NS_URI, -> Unit // Ignore
+                    XMLConstants.XSI_NS_URI,
+                        -> Unit // Ignore
 
                     else -> throw XmlException(
                         "Unexpected attribute in wrapper: ${reader.attributes[attrIdx]}",
@@ -702,7 +712,9 @@ public class XML(
         }
 
         // Empty sequence
-        if (! reader.hasNext() || reader.eventType == EventType.END_ELEMENT) { return sequenceOf() }
+        if (!reader.hasNext() || reader.eventType == EventType.END_ELEMENT) {
+            return sequenceOf()
+        }
 
         val elementNameInfo = rootNameInfo(unsafeCodecConfig, deserializer.descriptor, elementName, reader.name)
         val realElementName = elementNameInfo.annotatedName ?: reader.name
@@ -714,18 +726,29 @@ public class XML(
             do {
                 when (reader.eventType) {
                     EventType.START_ELEMENT -> {
-                        val polyInfo: PolyInfo? = polyInfoForElement(elementDescriptor, reader, rootDescriptor, "element")
+                        val polyInfo: PolyInfo? =
+                            polyInfoForElement(elementDescriptor, reader, rootDescriptor, "element")
 
-                        if (polyInfo == null && ! reader.name.isEquivalent(realElementName)) {
-                            throw XmlException("Unexpected child element ${reader.name} instead of ${realElementName}", reader.extLocationInfo)
+                        if (polyInfo == null && !reader.name.isEquivalent(realElementName)) {
+                            throw XmlException(
+                                "Unexpected child element ${reader.name} instead of ${realElementName}",
+                                reader.extLocationInfo
+                            )
                         }
 
-                        val decoder = xmlDecoderBase.XmlDecoder(elementDescriptor, polyInfo, inheritedPreserveWhitespace = DocumentPreserveSpace.DEFAULT)
+                        val decoder = xmlDecoderBase.XmlDecoder(
+                            elementDescriptor,
+                            polyInfo,
+                            inheritedPreserveWhitespace = DocumentPreserveSpace.DEFAULT
+                        )
                         yield(decoder.decodeSerializableValue(deserializer))
                     }
 
-                    EventType.TEXT if (! reader.isIgnorable()) ->
-                        throw XmlException("Unexpected text in sequence decoding: '${reader.text}'", reader.extLocationInfo)
+                    EventType.TEXT if (!reader.isIgnorable()) ->
+                        throw XmlException(
+                            "Unexpected text in sequence decoding: '${reader.text}'",
+                            reader.extLocationInfo
+                        )
 
                     EventType.TEXT,
                     EventType.PROCESSING_INSTRUCTION,
@@ -765,7 +788,11 @@ public class XML(
 
         val polyInfo: PolyInfo? = polyInfoForElement(elementDescriptor, reader, rootDescriptor, "root")
 
-        val decoder = xmlDecoderBase.XmlDecoder(elementDescriptor, polyInfo, inheritedPreserveWhitespace = DocumentPreserveSpace.DEFAULT)
+        val decoder = xmlDecoderBase.XmlDecoder(
+            elementDescriptor,
+            polyInfo,
+            inheritedPreserveWhitespace = DocumentPreserveSpace.DEFAULT
+        )
         return decoder.decodeSerializableValue(deserializer)
     }
 
@@ -832,7 +859,7 @@ public class XML(
         return XmlRootDescriptor(unsafeCodecConfig, serialDescriptor, nameInfo)
     }
 
-    public abstract class XmlCompanion<B: XmlConfig.Builder<out XmlSerializationPolicy?>>: StringFormat {
+    public abstract class XmlCompanion<B : XmlConfig.Builder<out XmlSerializationPolicy?>> : StringFormat {
         override val serializersModule: SerializersModule = EmptySerializersModule()
 
         public abstract val instance: XML
@@ -1536,7 +1563,13 @@ public class XML(
  * There are various annotations that require a local name to be specified. For this case we
  * have the default for the serialName attribute be that local name.
  */
-private fun annotationToQName(annLocalPart: String, annNamespace: String, annPrefix: String, parentNamespace: Namespace?, serialName: String = annLocalPart): QName {
+private fun annotationToQName(
+    annLocalPart: String,
+    annNamespace: String,
+    annPrefix: String,
+    parentNamespace: Namespace?,
+    serialName: String = annLocalPart
+): QName {
     val effectiveNamespace = when {
         annNamespace != UNSET_ANNOTATION_VALUE -> annNamespace
         annPrefix == "xml" -> XMLConstants.XML_NS_URI
@@ -1555,13 +1588,16 @@ private fun annotationToQName(annLocalPart: String, annNamespace: String, annPre
             else -> QName(serialName, effectiveNamespace, annPrefix)
         }
 
-        annNamespace == XMLConstants.XML_NS_URI -> QName(XMLConstants.XML_NS_URI, annLocalPart, XMLConstants.XML_NS_PREFIX)
+        annNamespace == XMLConstants.XML_NS_URI -> QName(
+            XMLConstants.XML_NS_URI,
+            annLocalPart,
+            XMLConstants.XML_NS_PREFIX
+        )
 
         annPrefix == UNSET_ANNOTATION_VALUE -> QName(effectiveNamespace, annLocalPart)
 
         else -> QName(effectiveNamespace, annLocalPart, annPrefix)
     }
-
 
 
 }
@@ -1630,7 +1666,7 @@ public annotation class WillBePrivate
 
 @Suppress("DEPRECATION")
 @Deprecated("Consider using the 1.0 object", ReplaceWith("XML1_0"))
-private object Compat: XmlCompanion<CompatBuilder>() {
+private object Compat : XmlCompanion<CompatBuilder>() {
     override val instance: XML = compat { defaultPolicy { } }
 
     @XmlUtilInternal
@@ -1654,7 +1690,7 @@ private object Compat: XmlCompanion<CompatBuilder>() {
     }
 }
 
-private object XML1: XmlCompanion<XmlConfig.DefaultBuilder>() {
+private object XML1 : XmlCompanion<XmlConfig.DefaultBuilder>() {
 
     override val instance: XML = XML.recommended_1_0()
 
@@ -1678,11 +1714,12 @@ private object XML1: XmlCompanion<XmlConfig.DefaultBuilder>() {
     "Use the encapsulated context",
     ReplaceWith("XML.v1", "nl.adaptivity.xmlutil.serialization.XML")
 )
-public object XML1_0: XmlCompanion<XmlConfig.DefaultBuilder>() {
+public object XML1_0 : XmlCompanion<XmlConfig.DefaultBuilder>() {
 
     override val instance: XML = XML.recommended_1_0()
 
-    @Deprecated("Instead of an instance, you can use the compact shorthand",
+    @Deprecated(
+        "Instead of an instance, you can use the compact shorthand",
         ReplaceWith("XML.v1.compact()", "nl.adaptivity.xmlutil.serialization.XML")
     )
     public val compactInstance: XML = XML.v1.compact()
@@ -1697,7 +1734,8 @@ public object XML1_0: XmlCompanion<XmlConfig.DefaultBuilder>() {
 
     @Deprecated(
         "Use the compact shorthand inside the builder",
-        ReplaceWith("XML.v1(serializersModule) { compact() }",
+        ReplaceWith(
+            "XML.v1(serializersModule) { compact() }",
             "nl.adaptivity.xmlutil.serialization.XML"
         )
     )
@@ -1719,7 +1757,8 @@ public object XML1_0: XmlCompanion<XmlConfig.DefaultBuilder>() {
     )
     public override fun recommended(): XML = XML.v1()
 
-    @Deprecated("Use in-format version",
+    @Deprecated(
+        "Use in-format version",
         ReplaceWith(
             "XML.v1(configure)",
             "nl.adaptivity.xmlutil.serialization.XML", "nl.adaptivity.xmlutil.serialization.recommended"
@@ -1730,7 +1769,8 @@ public object XML1_0: XmlCompanion<XmlConfig.DefaultBuilder>() {
         configure: XmlConfig.DefaultBuilder.() -> Unit
     ): XML = XML.v1(configure)
 
-    @Deprecated("Use in-format version",
+    @Deprecated(
+        "Use in-format version",
         ReplaceWith(
             "XML.v1.fast()",
             "nl.adaptivity.xmlutil.serialization.XML"
