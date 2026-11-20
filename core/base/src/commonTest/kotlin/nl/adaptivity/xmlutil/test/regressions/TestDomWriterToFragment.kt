@@ -20,18 +20,23 @@
 
 package nl.adaptivity.xmlutil.test.regressions
 
+import nl.adaptivity.xmlutil.EventType
+import nl.adaptivity.xmlutil.QName
+import nl.adaptivity.xmlutil.dom.PlatformDOMImplementation
 import nl.adaptivity.xmlutil.dom.PlatformDocument
 import nl.adaptivity.xmlutil.dom.childNodes
 import nl.adaptivity.xmlutil.dom.createDocument
 import nl.adaptivity.xmlutil.dom.createDocumentFragment
 import nl.adaptivity.xmlutil.dom.get
 import nl.adaptivity.xmlutil.dom.length
+import nl.adaptivity.xmlutil.dom2.NodeType
 import nl.adaptivity.xmlutil.dom2.nodeName
 import nl.adaptivity.xmlutil.dom2.textContent
 import nl.adaptivity.xmlutil.writeSimpleElement
 import nl.adaptivity.xmlutil.xmlStreaming
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class TestDomWriterToFragment {
 
@@ -66,6 +71,33 @@ class TestDomWriterToFragment {
 
         assertEquals("test", child2.nodeName)
         assertEquals("value", child2.textContent)
+    }
+
+    @Test
+    fun testReadPlatformNode() {
+        val doc = xmlStreaming.platformDOMImplementation.createDocument(null, "foo", null)
+
+        val reader = xmlStreaming.newReader(doc)
+        assertTrue(reader.hasNext())
+        assertEquals(EventType.START_DOCUMENT, reader.next())
+        assertEquals(EventType.START_ELEMENT, reader.next())
+        assertEquals(QName("foo"), reader.name)
+        assertEquals(EventType.END_ELEMENT, reader.next())
+        assertEquals(EventType.END_DOCUMENT, reader.next())
+
+    }
+
+    @Test
+    fun testReadGenericNode() {
+        val doc = xmlStreaming.genericDomImplementation.createDocument(null, "foo", null)
+
+        val reader = xmlStreaming.newReader(doc)
+        assertTrue(reader.hasNext())
+        assertEquals(EventType.START_DOCUMENT, reader.next())
+        assertEquals(EventType.START_ELEMENT, reader.next())
+        assertEquals(QName("foo"), reader.name)
+        assertEquals(EventType.END_ELEMENT, reader.next())
+        assertEquals(EventType.END_DOCUMENT, reader.next())
     }
 
 }

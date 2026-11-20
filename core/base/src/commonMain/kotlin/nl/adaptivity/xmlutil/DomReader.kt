@@ -23,9 +23,11 @@
 package nl.adaptivity.xmlutil
 
 import nl.adaptivity.xmlutil.dom.NodeConsts
+import nl.adaptivity.xmlutil.dom.PlatformDocument
 import nl.adaptivity.xmlutil.dom.PlatformNode
 import nl.adaptivity.xmlutil.dom2.*
 import nl.adaptivity.xmlutil.util.impl.createDocument
+import nl.adaptivity.xmlutil.util.impl.createWrappedNode
 import nl.adaptivity.xmlutil.util.myLookupNamespaceURI
 import nl.adaptivity.xmlutil.util.myLookupPrefix
 
@@ -37,7 +39,9 @@ internal class DomReader(val delegate: Node, val expandEntities: Boolean) : XmlR
 
     @Suppress("DEPRECATION")
     constructor(delegate: PlatformNode) :
-            this((delegate as? Node) ?: createDocument().importNode(delegate, true), true)
+            this((delegate as? Node)
+                ?: (delegate as? PlatformDocument)?.let { createWrappedNode(it) }
+                ?: createDocument().importNode(delegate, true), true)
 
     private var current: Node? = null
 

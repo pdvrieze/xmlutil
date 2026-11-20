@@ -5,6 +5,7 @@ Fixes:
 - Fix DOMWriter writing to platform nodes that are not implementing the library's
   own interfaces.
 - Fix creating SimpleDomImplementation based documents where the document type is null.
+- Fix DomReader (stream from node) for platform documents (#395)
   
 
 # 1.0.2.1
