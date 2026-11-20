@@ -6,6 +6,9 @@ Fixes:
   own interfaces.
 - Fix creating SimpleDomImplementation based documents where the document type is null.
 - Fix DomReader (stream from node) for platform documents (#395)
+- Fix XmlCodecConfig.delegateFormat so that it configures the format to have NONE
+  for the document declaration mode. This is because the parent will already write
+  the declaration.
   
 
 # 1.0.2.1

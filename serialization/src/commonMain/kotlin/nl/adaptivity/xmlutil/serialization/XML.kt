@@ -1449,7 +1449,12 @@ public class XML(
         /**
          * A delegate method to get access to a format with the same configuration
          */
-        public fun delegateFormat(): XML = XML(config, serializersModule)
+        public fun delegateFormat(): XML {
+            val noDeclModeConfig = XmlConfig.CustomBuilder(config).apply {
+                xmlDeclMode = XmlDeclMode.None
+            }.let(::XmlConfig)
+            return XML(noDeclModeConfig, serializersModule)
+        }
     }
 
     internal operator fun XmlCodecConfig.component1() = config

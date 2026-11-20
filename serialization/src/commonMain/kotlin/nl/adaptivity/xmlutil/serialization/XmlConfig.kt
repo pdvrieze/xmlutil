@@ -50,8 +50,7 @@ public annotation class XmlConfigDsl
  * @property policy The policy allows for dynamic configuration of the creation of the XML tree that represents
  *                  the serialized format.
  */
-public class XmlConfig
-private constructor(
+public class XmlConfig private constructor(
     public val repairNamespaces: Boolean = true,
     public val xmlDeclMode: XmlDeclMode = XmlDeclMode.None,
     public val indentString: String = "",
