@@ -20,7 +20,9 @@
 
 @file:Suppress("UnstableApiUsage")
 
+import groovy.util.Node
 import net.devrieze.gradle.ext.doPublish
+import org.w3c.dom.Element
 
 plugins {
     id("projectPlugin")
@@ -41,15 +43,6 @@ val coordinates = configurations.create("coordinates") {
 
 
 dependencies {
-    constraints {
-        if (coordinatesDir.exists()) {
-            coordinatesDir.listFiles()?.forEach { file ->
-                file.readLines().forEach { coordinate ->
-                    if (coordinate.isNotBlank()) api(coordinate)
-                }
-            }
-        }
-    }
 
     coordinates(projects.core)
     coordinates(projects.coreAndroid)
@@ -59,6 +52,22 @@ dependencies {
     coordinates(projects.serializationIo)
     coordinates(projects.serialutil)
     coordinates(projects.xmlserializable)
+}
+
+fun Node.getOrAppendNode(name: String): Node {
+    return (children() as List<Node>).firstOrNull { it.name() == name }
+        ?: appendNode(name)
+}
+
+fun Element.getOrAppendNode(name: String): Element {
+    for (i in 0 until childNodes.length) {
+        if (childNodes.item(i).nodeName == name) {
+            return childNodes.item(i) as Element
+        }
+    }
+    val r = ownerDocument.createElement(name)
+    appendChild(r)
+    return r
 }
 
 publishing {
@@ -74,7 +83,7 @@ publishing {
                     // Resolve the configuration safely during execution
                     val resolvedFiles = coordinates.incoming.files
 
-                    val dependenciesNode = asNode().appendNode("dependencyManagement").appendNode("dependencies")
+                    val dependenciesNode = asNode().getOrAppendNode("dependencyManagement").getOrAppendNode("dependencies")
 
                     // Read every coordinate file gathered from the subprojects
                     resolvedFiles.forEach { file ->
