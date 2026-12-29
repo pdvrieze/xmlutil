@@ -61,6 +61,17 @@ private fun KtXmlReader.advancePastDocumentStart(): EventType {
 class TestKtXmlReaderBugs {
 
     @Test
+    fun testProcessingInstructionSpanningBuffers() {
+        for (split in 1..2) {
+            val padding = " ".repeat(4096 - 2 - split)
+            val reader = KtXmlReader(StringReader("$padding<?xml-stylesheet href='a.xsl'?><r/>"))
+            assertEquals(EventType.IGNORABLE_WHITESPACE, reader.advancePastDocumentStart())
+            assertEquals(EventType.PROCESSING_INSTRUCTION, reader.next())
+            assertEquals(EventType.START_ELEMENT, reader.next())
+        }
+    }
+
+    @Test
     fun testConsecutiveCarriageReturns() {
         val xml = "<r>a\r\rb\r\nc</r>"
         for (reader in listOf(KtXmlReader(StringReader(xml)), KtXmlReader(StringInOutBuffer(xml)))) {
