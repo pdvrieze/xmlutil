@@ -305,7 +305,7 @@ public class SwappedInOutBuffer(public val reader: Reader): InOutBuffer {
     }
 
     override fun markPeekedAsRead() {
-
+        if (srcBufPos >= BUF_SIZE) swapInputBuffer()
         val oldPos = srcBufPos
         val peeked = rawPeek (oldPos).toChar()
         when (peeked) {

@@ -59,6 +59,21 @@ private fun KtXmlReader.advancePastDocumentStart(): EventType {
  */
 class TestKtXmlReaderBugs {
 
+    @Test
+    fun testLineBreakAfterEndTagAtBufferBoundary() {
+        val prefix = "<r><x>" + "y".repeat(4086) + "</x>"
+        for (lineBreak in listOf("\r", "\u0085", "\u2028", "\r\n")) {
+            val reader = KtXmlReader(StringReader("$prefix$lineBreak</r>"))
+            assertEquals(EventType.START_ELEMENT, reader.advancePastDocumentStart())
+            assertEquals(EventType.START_ELEMENT, reader.next())
+            assertEquals(EventType.TEXT, reader.next())
+            assertEquals(EventType.END_ELEMENT, reader.next())
+            assertEquals(EventType.IGNORABLE_WHITESPACE, reader.next())
+            assertEquals("\n", reader.text)
+            assertEquals(EventType.END_ELEMENT, reader.next())
+        }
+    }
+
     // -------------------------------------------------------------------------
     // Bug 1: require() compared against internal _eventType, not public eventType
     // -------------------------------------------------------------------------
