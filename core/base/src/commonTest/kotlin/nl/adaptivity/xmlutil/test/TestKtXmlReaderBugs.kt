@@ -24,6 +24,7 @@ import nl.adaptivity.xmlutil.EventType
 import nl.adaptivity.xmlutil.XmlException
 import nl.adaptivity.xmlutil.core.KtXmlReader
 import nl.adaptivity.xmlutil.core.impl.multiplatform.StringReader
+import nl.adaptivity.xmlutil.core.internal.StringInOutBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -58,6 +59,42 @@ private fun KtXmlReader.advancePastDocumentStart(): EventType {
  *        unreachable, but the semantics are wrong and should be corrected.
  */
 class TestKtXmlReaderBugs {
+
+    @Test
+    fun testProcessingInstructionSpanningBuffers() {
+        for (split in 1..2) {
+            val padding = " ".repeat(4096 - 2 - split)
+            val reader = KtXmlReader(StringReader("$padding<?xml-stylesheet href='a.xsl'?><r/>"))
+            assertEquals(EventType.IGNORABLE_WHITESPACE, reader.advancePastDocumentStart())
+            assertEquals(EventType.PROCESSING_INSTRUCTION, reader.next())
+            assertEquals(EventType.START_ELEMENT, reader.next())
+        }
+    }
+
+    @Test
+    fun testConsecutiveCarriageReturns() {
+        val xml = "<r>a\r\rb\r\nc</r>"
+        for (reader in listOf(KtXmlReader(StringReader(xml)), KtXmlReader(StringInOutBuffer(xml)))) {
+            assertEquals(EventType.START_ELEMENT, reader.advancePastDocumentStart())
+            assertEquals(EventType.TEXT, reader.next())
+            assertEquals("a\n\nb\nc", reader.text)
+        }
+    }
+
+    @Test
+    fun testLineBreakAfterEndTagAtBufferBoundary() {
+        val prefix = "<r><x>" + "y".repeat(4086) + "</x>"
+        for (lineBreak in listOf("\r", "\u0085", "\u2028", "\r\n")) {
+            val reader = KtXmlReader(StringReader("$prefix$lineBreak</r>"))
+            assertEquals(EventType.START_ELEMENT, reader.advancePastDocumentStart())
+            assertEquals(EventType.START_ELEMENT, reader.next())
+            assertEquals(EventType.TEXT, reader.next())
+            assertEquals(EventType.END_ELEMENT, reader.next())
+            assertEquals(EventType.IGNORABLE_WHITESPACE, reader.next())
+            assertEquals("\n", reader.text)
+            assertEquals(EventType.END_ELEMENT, reader.next())
+        }
+    }
 
     // -------------------------------------------------------------------------
     // Bug 1: require() compared against internal _eventType, not public eventType

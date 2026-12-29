@@ -284,7 +284,7 @@ public class SwappedInOutBuffer(public val reader: Reader): InOutBuffer {
             }
 
             bufStart < BUF_SIZE -> { // overlap, a bit more likely than the last option
-                val split = l - (BUF_SIZE - bufStart)
+                val split = BUF_SIZE - bufStart
                 return (0..<split).all { i -> expected[i] == bufLeft[bufStart + i] } &&
                         (split..<l).all { i -> expected[i] == bufRight[i - split] }
             }
@@ -305,7 +305,7 @@ public class SwappedInOutBuffer(public val reader: Reader): InOutBuffer {
     }
 
     override fun markPeekedAsRead() {
-
+        if (srcBufPos >= BUF_SIZE) swapInputBuffer()
         val oldPos = srcBufPos
         val peeked = rawPeek (oldPos).toChar()
         when (peeked) {
@@ -336,7 +336,7 @@ public class SwappedInOutBuffer(public val reader: Reader): InOutBuffer {
     }
 
     private fun handle2CharLineEnd(oldPos: Int) {
-        val nextChar = peek(1)
+        val nextChar = rawPeek(oldPos + 1)
         val inc = when (nextChar) {
             0xA, 0x85 -> 2
 
