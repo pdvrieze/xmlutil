@@ -336,7 +336,7 @@ public class SwappedInOutBuffer(public val reader: Reader): InOutBuffer {
     }
 
     private fun handle2CharLineEnd(oldPos: Int) {
-        val nextChar = peek(1)
+        val nextChar = rawPeek(oldPos + 1)
         val inc = when (nextChar) {
             0xA, 0x85 -> 2
 

@@ -24,6 +24,7 @@ import nl.adaptivity.xmlutil.EventType
 import nl.adaptivity.xmlutil.XmlException
 import nl.adaptivity.xmlutil.core.KtXmlReader
 import nl.adaptivity.xmlutil.core.impl.multiplatform.StringReader
+import nl.adaptivity.xmlutil.core.internal.StringInOutBuffer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -58,6 +59,16 @@ private fun KtXmlReader.advancePastDocumentStart(): EventType {
  *        unreachable, but the semantics are wrong and should be corrected.
  */
 class TestKtXmlReaderBugs {
+
+    @Test
+    fun testConsecutiveCarriageReturns() {
+        val xml = "<r>a\r\rb\r\nc</r>"
+        for (reader in listOf(KtXmlReader(StringReader(xml)), KtXmlReader(StringInOutBuffer(xml)))) {
+            assertEquals(EventType.START_ELEMENT, reader.advancePastDocumentStart())
+            assertEquals(EventType.TEXT, reader.next())
+            assertEquals("a\n\nb\nc", reader.text)
+        }
+    }
 
     @Test
     fun testLineBreakAfterEndTagAtBufferBoundary() {

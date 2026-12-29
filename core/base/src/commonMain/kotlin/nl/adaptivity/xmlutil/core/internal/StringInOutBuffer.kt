@@ -228,7 +228,7 @@ public class StringInOutBuffer(public val input: CharSequence): InOutBuffer {
     }
 
     private fun handle2CharLineEnd(oldPos: Int) {
-        val nextChar = peek(1)
+        val nextChar = input.getOrNull(oldPos + 1)?.code
         val inc = if(nextChar == 0xA || nextChar == 0x85) 2 else 1
         handleLineEnd(oldPos + inc)
     }
